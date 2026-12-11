@@ -101,7 +101,12 @@ export const memories2026 = {
       photos: ["/photos2026/jul5.jpg", "/photos2026/jul6.jpg"]
     }
   ],
-  7: [], // August
+  7: [ // August
+    {
+      text: `this month gor tong reeb pun presentation and script pror rao ja glai job laew babeeee. song eek kae ngarn diew gor sed laew tae t yark kue presentation ja poh maii 5555555555`,
+      photos: ["/photos2026/aug1.jpg", "/photos2026/aug2.jpg"]
+    }
+  ],
   8: [], // September
   9: [], // October
   10: [], // November
