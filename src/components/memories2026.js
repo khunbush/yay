@@ -91,7 +91,12 @@ export const memories2026 = {
       photos: ["/photos2026/jun11.jpg", "/photos2026/jun12.jpg"]
     }
   ],
-  6: [], // July
+  6: [ // July
+    {
+      text: `after that hell of a month, gor recover yaow laew gor pun disseration yaow2222. torn raek gor sao mak t glub england but now gor rs fin makkk, rhaan t rao gin this month mee tae dee2 mai muen london. also found new fav which is muek mun gai, kode aroi`,
+      photos: ["/photos2026/jul1.jpg", "/photos2026/jul2.jpg", "/photos2026/jul3.jpg", "/photos2026/jul4.jpg"]
+    }
+  ],
   7: [], // August
   8: [], // September
   9: [], // October
