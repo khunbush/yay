@@ -123,6 +123,10 @@ export const memories2026 = {
     {
       text: `u pai japan yaow loeyyyyyyy :(((((. unnee bab mai dai jur gun narn makk nai rorb so longgg and i kt u mak loeyyyyyy yuu baan gor mai dai mee arai tum just fuck around and eat 555555555. also very jealous pror u gin tae korng aroi22 and i gin tae lom chat 555555`,
       photos: ["/photos2026/sep1.jpg", "/photos2026/sep2.jpg"]
+    },
+    {
+      text: `my very early anni present . tummai teung dai rew kanard nee 5555555 thank you so muchhh tee dern pai har hai i tung wun loeyyyyy tornnee kue yark dai jud22 hopefully u also liked the early magiela anni present as welll 5555555`,
+      photos: ["/photos2026/sep3.jpg", "/photos2026/sep4.jpg"]
     }
   ],
   9: [], // October
