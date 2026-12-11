@@ -119,7 +119,12 @@ export const memories2026 = {
       photos: ["/photos2026/aug7.jpg"]
     }
   ],
-  8: [], // September
+  8: [ // September
+    {
+      text: `u pai japan yaow loeyyyyyyy :(((((. unnee bab mai dai jur gun narn makk nai rorb so longgg and i kt u mak loeyyyyyy yuu baan gor mai dai mee arai tum just fuck around and eat 555555555. also very jealous pror u gin tae korng aroi22 and i gin tae lom chat 555555`,
+      photos: ["/photos2026/sep1.jpg", "/photos2026/sep2.jpg"]
+    }
+  ],
   9: [], // October
   10: [], // November
   11: [], // December
