@@ -95,6 +95,10 @@ export const memories2026 = {
     {
       text: `after that hell of a month, gor recover yaow laew gor pun disseration yaow2222. torn raek gor sao mak t glub england but now gor rs fin makkk, rhaan t rao gin this month mee tae dee2 mai muen london. also found new fav which is muek mun gai, kode aroi`,
       photos: ["/photos2026/jul1.jpg", "/photos2026/jul2.jpg", "/photos2026/jul3.jpg", "/photos2026/jul4.jpg"]
+    },
+    {
+      text: `cutesie photo`,
+      photos: ["/photos2026/jul5.jpg", "/photos2026/jul6.jpg"]
     }
   ],
   7: [], // August
