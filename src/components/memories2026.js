@@ -81,6 +81,10 @@ export const memories2026 = {
     {
       text: `sao mak loey this month. sao gern. so much memories here in london and in room 111. rorng haiy nhuk makk, i yark hai pen bab nee pai eek narn2 loey jing2 laeww aa (minus going to uni). yark gord terr tum rharn hai ter and norn with ter pai talord pai loeyyyy. so sad to know that this will be the last time in a while 😭😭`,
       photos: ["/photos2026/jun3.jpg", "/photos2026/jun4.jpg", "/photos2026/jun5.jpg", "/photos2026/jun6.jpg", "/photos2026/jun7.jpg"]
+    },
+    {
+      text: `our last moments here in london because of an emergency tee i mang painful makk. this month mang tung painful tung sao t pen last days in london. worst shit that happened is me bleeding in my stomach. jeb laew tolaman mak2222 but atleast u were always there for me, even if u doubted me sometimes hahahhaahha. this month mang nhuk jing2 but one very positive thing is that you lerk pod dai laewwwwwwww. GENG makkkkk cuz ur withdrawal bao gwar i yur loeyyy`,
+      photos: ["/photos2026/jun8.jpg", "/photos2026/jun9.jpg", "/photos2026/jun10.jpg"]
     }
   ],
   6: [], // July
