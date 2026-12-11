@@ -105,6 +105,10 @@ export const memories2026 = {
     {
       text: `this month gor tong reeb pun presentation and script pror rao ja glai job laew babeeee. song eek kae ngarn diew gor sed laew tae t yark kue presentation ja poh maii 5555555555`,
       photos: ["/photos2026/aug1.jpg", "/photos2026/aug2.jpg"]
+    },
+    {
+      text: `very cute and naruk of you to buy this for my mum for mothers day. torn i hai mae u gor kern judd 55555555555`,
+      photos: ["/photos2026/aug3.jpg"]
     }
   ],
   8: [], // September
