@@ -109,6 +109,10 @@ export const memories2026 = {
     {
       text: `very cute and naruk of you to buy this for my mum for mothers day. torn i hai mae u gor kern judd 55555555555`,
       photos: ["/photos2026/aug3.jpg"]
+    },
+    {
+      text: `another chill and tum ngarn monthhhhh with sood truk`,
+      photos: ["/photos2026/aug4.jpg", "/photos2026/aug5.jpg", "/photos2026/aug6.jpg"]
     }
   ],
   8: [], // September
