@@ -77,6 +77,10 @@ export const memories2026 = {
     {
       text: `our last month in london and this would probably be our last proper meal. other than that gor narja ramen moto mai gor sung din tai fung or seafood boil mar gin (ps. seafood boil mang tum rueng)`,
       photos: ["/photos2026/jun1.jpg", "/photos2026/jun2.jpg"]
+    },
+    {
+      text: `sao mak loey this month. sao gern. so much memories here in london and in room 111. rorng haiy nhuk makk, i yark hai pen bab nee pai eek narn2 loey jing2 laeww aa (minus going to uni). yark gord terr tum rharn hai ter and norn with ter pai talord pai loeyyyy. so sad to know that this will be the last time in a while 😭😭`,
+      photos: ["/photos2026/jun3.jpg", "/photos2026/jun4.jpg", "/photos2026/jun5.jpg", "/photos2026/jun6.jpg", "/photos2026/jun7.jpg"]
     }
   ],
   6: [], // July
