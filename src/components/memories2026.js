@@ -131,6 +131,10 @@ export const memories2026 = {
     {
       text: `this month rao fit judd kerbbbb. len tung badminton and tornee add pickelball mar laew duayy. lhung2 nee len tae pickleball laewww. time to get fit again 5555555`,
       photos: ["/photos2026/sep5.jpg", "/photos2026/sep6.jpg", "/photos2026/sep7.jpg"]
+    },
+    {
+      text: `parn mar mai gee duen doan eek laa. song glong again maybe cus of moo krajok 555555555. glua mak but hopefully last time mai tong tum laew and job gub this suk tee`,
+      photos: ["/photos2026/sep8.jpg", "/photos2026/sep9.jpg", "/photos2026/sep10.jpg"]
     }
   ],
   9: [], // October
