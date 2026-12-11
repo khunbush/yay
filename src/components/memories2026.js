@@ -73,7 +73,12 @@ export const memories2026 = {
       photos: ["/photos2026/may14.jpg", "/photos2026/may13.jpg", "/photos2026/may12.jpg"]
     }
   ],
-  5: [], // June
+  5: [ // June
+    {
+      text: `our last month in london and this would probably be our last proper meal. other than that gor narja ramen moto mai gor sung din tai fung or seafood boil mar gin (ps. seafood boil mang tum rueng)`,
+      photos: ["/photos2026/jun1.jpg", "/photos2026/jun2.jpg"]
+    }
+  ],
   6: [], // July
   7: [], // August
   8: [], // September
