@@ -113,6 +113,10 @@ export const memories2026 = {
     {
       text: `another chill and tum ngarn monthhhhh with sood truk`,
       photos: ["/photos2026/aug4.jpg", "/photos2026/aug5.jpg", "/photos2026/aug6.jpg"]
+    },
+    {
+      text: `unnee tar norn arai nia babee`,
+      photos: ["/photos2026/aug7.jpg"]
     }
   ],
   8: [], // September
