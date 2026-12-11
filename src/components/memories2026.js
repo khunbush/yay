@@ -133,7 +133,7 @@ export const memories2026 = {
       photos: ["/photos2026/sep5.jpg", "/photos2026/sep6.jpg", "/photos2026/sep7.jpg"]
     },
     {
-      text: `parn mar mai gee duen doan eek laa. song glong again maybe cus of moo krajok 555555555. glua mak but hopefully last time mai tong tum laew and job gub this suk tee`,
+      text: `parn mar mai gee duen doan eek laa. song glong again maybe cus of moo krajok 555555555. glua mak but hopefully last time mai tong tum laew and job gub this suk tee. thank you again t u mar har i again teung mun ja chaow makkk222 love u ship haiy`,
       photos: ["/photos2026/sep8.jpg", "/photos2026/sep9.jpg", "/photos2026/sep10.jpg"]
     }
   ],
