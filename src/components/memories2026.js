@@ -127,6 +127,10 @@ export const memories2026 = {
     {
       text: `my very early anni present . tummai teung dai rew kanard nee 5555555 thank you so muchhh tee dern pai har hai i tung wun loeyyyyy tornnee kue yark dai jud22 hopefully u also liked the early magiela anni present as welll 5555555`,
       photos: ["/photos2026/sep3.jpg", "/photos2026/sep4.jpg"]
+    },
+    {
+      text: `this month rao fit judd kerbbbb. len tung badminton and tornee add pickelball mar laew duayy. lhung2 nee len tae pickleball laewww. time to get fit again 5555555`,
+      photos: ["/photos2026/sep5.jpg", "/photos2026/sep6.jpg", "/photos2026/sep7.jpg"]
     }
   ],
   9: [], // October
