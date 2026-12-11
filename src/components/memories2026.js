@@ -67,6 +67,10 @@ export const memories2026 = {
     {
       text: `finally another trip in Europe and this time pai madrid which is very fucking good and fun and funnyyyyy. probably one of our last trip here anbd hopefully we can come back and pai Barcelona together. also ur phone got snatched by the two siblings, mang hia mak the worst part of this trip`,
       photos: ["/photos2026/may6.jpg", "/photos2026/may7.jpg", "/photos2026/may8.jpg", "/photos2026/may9.jpg", "/photos2026/may10.jpg", "/photos2026/may11.jpg"]
+    },
+    {
+      text: `mai gee wun rao gor pai eek trip, omg ngern mang ja mai luer laeww hahahahaha. but this short paris was very good as well but rorn makkk, hopefully we can come here again and we can eat the handroll again hahhahaa.`,
+      photos: ["/photos2026/may12.jpg", "/photos2026/may13.jpg", "/photos2026/may14.jpg"]
     }
   ],
   5: [], // June
