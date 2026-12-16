@@ -92,7 +92,7 @@ export default function Years() {
                 position: 'absolute', right: 16, top: 14, padding: '4px 10px', borderRadius: 99,
                 background: SEALS[CURRENT.c], color: '#fff', fontFamily: MONO, fontSize: 10, letterSpacing: '.14em',
               }}>
-                NEW LETTERS
+                NEW!
               </div>
               <h3 style={{
                 position: 'absolute', left: 22, bottom: 16, fontFamily: SERIF, fontWeight: 400,
