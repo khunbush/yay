@@ -163,6 +163,10 @@ export const memories2026 = {
     {
       text: `another month, another macau tripppp 555555. i pai boi jon i kid war por mae u narja ngong laa war tm i mar took krung loeyy :((. regardless, i gor enjoy muen derrmm, food gor aroi ship haiy muen dermm but most importantly, i dai gord , dern len and yuu gub ter tung wun loeyyyyy. also unnee sticker rerm ja pen addict laeww muen pickleball loeyy.`,
       photos: ["/photos2026/nov4.jpg", "/photos2026/nov5.jpg", "/photos2026/nov6.jpg"]
+    },
+    {
+      text: `after macau trip mai narnn rao gor pai hua hin but this time por mae i mar duayyyy. trip nee kode harr, my dad was so beta and that owner of that shop was so fckin weird 5555555. u gor geng makk, tum brochure sa suay and rew makkk. future ceo`,
+      photos: ["/photos2026/nov7.jpg", "/photos2026/nov8.jpg", "/photos2026/nov9.jpg"]
     }
   ],
   11: [], // December
