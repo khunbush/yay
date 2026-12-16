@@ -8,8 +8,8 @@ export default function Layout({ children }) {
   useEffect(() => {
     // PWA Manifest Injection
     const manifest = {
-      name: "Bushy & Meme 2026",
-      short_name: "Bushy&Meme",
+      name: "Bushy & Meme Memories",
+      short_name: "Bushy & Meme Memories",
       start_url: "/",
       display: "standalone",
       background_color: "#ffffff",
@@ -44,7 +44,7 @@ export default function Layout({ children }) {
     const metaTags = [
       { name: 'apple-mobile-web-app-capable', content: 'yes' },
       { name: 'apple-mobile-web-app-status-bar-style', content: 'black-translucent' },
-      { name: 'apple-mobile-web-app-title', content: 'Bushy & Meme' },
+      { name: 'apple-mobile-web-app-title', content: 'Bushy & Meme Memories' },
       { name: 'theme-color', content: '#f6f0e7' }
     ];
 

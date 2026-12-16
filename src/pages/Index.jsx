@@ -5,7 +5,7 @@ import { createPageUrl } from '@/utils';
 import { playTapSound, playThudSound } from '@/components/SoundUtils';
 import { useNavigate } from 'react-router-dom';
 import {
-  PAPER_BG, LETTER, INK, MUTED_2, MUTED_3, MICRO, DASHED, WAX_ROSE, HINT_BLUE,
+  PAPER_BG, LETTER, INK, MUTED_2, MICRO, DASHED, WAX_ROSE,
   CARD_SHADOW, EASE_ARRAY, SERIF, SANS, MONO, enter,
 } from '@/components/paperTheme';
 
@@ -108,7 +108,6 @@ export default function Index() {
   const [day, setDay] = useState(1);
   const [year, setYear] = useState(YEAR_MAX);
   const [showHint, setShowHint] = useState(false);
-  const [showSuperHint, setShowSuperHint] = useState(false);
   const [error, setError] = useState(false);
   const [isUnlocking, setIsUnlocking] = useState(false);
   const [leaving, setLeaving] = useState(false);
@@ -172,7 +171,7 @@ export default function Index() {
             textAlign: 'center', marginTop: 22, letterSpacing: '-.01em',
           }}
         >
-          Bushy & Meme 2026
+          Bushy & Meme Memories
         </motion.h1>
 
         {/* Letter card */}
@@ -186,8 +185,7 @@ export default function Index() {
               borderRadius: 8, padding: '26px 24px 30px', boxShadow: CARD_SHADOW, rotate: -1,
             }}
           >
-            <div style={{ fontFamily: MONO, fontSize: 11, letterSpacing: '.1em', color: MICRO }}>QUESTION No. 01</div>
-            <p style={{ fontFamily: SERIF, fontStyle: 'italic', fontSize: 25, lineHeight: 1.3, marginTop: 10, textWrap: 'pretty' }}>
+            <p style={{ fontFamily: SERIF, fontStyle: 'italic', fontSize: 25, lineHeight: 1.3, textWrap: 'pretty' }}>
               When is our anniversary?
             </p>
             <div style={{
@@ -272,63 +270,18 @@ export default function Index() {
               Show hint
             </button>
           ) : (
-            <>
-              <motion.div
-                initial={{ opacity: 0, y: 14, scale: 0.97 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                transition={{ duration: 0.35, ease: EASE_ARRAY }}
-                style={{ position: 'relative', fontFamily: SERIF, fontStyle: 'italic', fontSize: 22, color: HINT_BLUE }}
-              >
-                think autumn 🍂
-                <span style={{
-                  position: 'absolute', left: 0, bottom: 2, height: 1.5, background: HINT_BLUE,
-                  animation: 'l26draw .6s .2s both',
-                }} />
-              </motion.div>
-
-              {!showSuperHint && (
-                <motion.button
-                  initial={{ opacity: 0, y: 14, scale: 0.97 }}
-                  animate={{ opacity: 1, y: 0, scale: 1 }}
-                  transition={{ duration: 0.3, delay: 0.3, ease: EASE_ARRAY }}
-                  whileTap={{ scale: 0.97 }}
-                  onClick={() => { playTapSound(); setShowSuperHint(true); }}
-                  style={{ background: 'none', border: 'none', padding: '6px 0', cursor: 'pointer', fontFamily: SANS }}
-                >
-                  <span style={{
-                    display: 'block', fontSize: 12, fontWeight: 600, color: MUTED_3,
-                    padding: '7px 14px', borderRadius: 99, border: `1px dashed ${DASHED}`,
-                  }}>
-                    Super hint 🤫
-                  </span>
-                </motion.button>
-              )}
-
-              {showSuperHint && (
-                <motion.div
-                  initial={{ opacity: 0, y: 14, scale: 0.97 }}
-                  animate={{ opacity: 1, y: 0, scale: 1 }}
-                  transition={{ duration: 0.35, ease: EASE_ARRAY }}
-                  style={{
-                    background: LETTER, borderRadius: 6, padding: '14px 18px', rotate: 1.5,
-                    boxShadow: '0 12px 24px -16px rgba(70,50,90,.5)',
-                    display: 'flex', gap: 10, alignItems: 'flex-start',
-                  }}
-                >
-                  <motion.span
-                    animate={{ rotate: [0, 14, -8, 14, 0] }}
-                    transition={{ duration: 1.5, delay: 0.2 }}
-                    style={{ fontSize: 18, display: 'inline-block' }}
-                  >
-                    👋
-                  </motion.span>
-                  <div>
-                    <p style={{ fontFamily: SERIF, fontSize: 19, lineHeight: 1.3 }}>Spooky season, a few years back...</p>
-                    <p style={{ fontSize: 12, color: MUTED_2, marginTop: 3 }}>You know this one! 💙</p>
-                  </div>
-                </motion.div>
-              )}
-            </>
+            <motion.div
+              initial={{ opacity: 0, y: 14, scale: 0.97 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              transition={{ duration: 0.35, ease: EASE_ARRAY }}
+              style={{
+                background: LETTER, borderRadius: 6, padding: '14px 18px', rotate: 1.5,
+                boxShadow: '0 12px 24px -16px rgba(70,50,90,.5)',
+                fontFamily: SERIF, fontSize: 19, lineHeight: 1.3, color: INK,
+              }}
+            >
+              You shouldn't need a hint 😠
+            </motion.div>
           )}
         </div>
       </motion.div>
