@@ -157,7 +157,6 @@ export default function Years() {
                   style={{ width: 96, height: 72, flex: '0 0 96px', borderRadius: 8, objectFit: 'cover', background: '#e4ecf2' }}
                 />
                 <div style={{ flex: 1, minWidth: 0 }}>
-                  <div style={{ fontFamily: MONO, fontSize: 10, letterSpacing: '.14em', color: MICRO }}>POSTCARD</div>
                   <h3 style={{ fontFamily: SERIF, fontWeight: 400, fontSize: 26, lineHeight: 1.1 }}>Our Map</h3>
                 </div>
                 <div style={{

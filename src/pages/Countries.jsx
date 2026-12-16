@@ -9,7 +9,7 @@ import { feature } from 'topojson-client';
 import { ChevronLeft } from 'lucide-react';
 import { createPageUrl } from '@/utils';
 import { playTapSound } from '@/components/SoundUtils';
-import { ALIAS, ATLAS_URL, CONTINENTS, MAP_FRAME, MICRO, continentOf } from '@/components/worldData';
+import { ALIAS, ATLAS_URL, MAP_FRAME, MICRO } from '@/components/worldData';
 import { fetchShared, pushShared, readCache, readMeta, writeCache } from '@/lib/countriesStore';
 import './Countries.css';
 
@@ -364,15 +364,7 @@ export default function Countries() {
   /* ---------------- ui ---------------- */
 
   const count = visited.size;
-  const groups = useMemo(() => {
-    const by = {};
-    [...visited].sort((a, b) => a.localeCompare(b)).forEach((n) => {
-      const c = continentOf(n);
-      (by[c] = by[c] || []).push(n);
-    });
-    return CONTINENTS.filter((c) => by[c]).map((c) => ({ continent: c, list: by[c] }));
-  }, [visited]);
-  const continentCount = groups.length;
+  const chips = useMemo(() => [...visited].sort((a, b) => a.localeCompare(b)), [visited]);
 
   const listed = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -396,9 +388,7 @@ export default function Countries() {
     setSheet('add');
   }, []);
 
-  const meta = isOn
-    ? `${continentOf(current)} · one of our ${count} countries`
-    : `${current ? continentOf(current) : ''} · not been yet`;
+  const meta = isOn ? `One of our ${count} countries` : 'Not been yet';
 
   return (
     <div className="ours">
@@ -412,32 +402,13 @@ export default function Countries() {
           <ChevronLeft size={16} />
           Back
         </button>
-        <h1>Our <em>travel</em> map</h1>
+        <h1>Where we&apos;ve been <em>together</em></h1>
       </header>
 
       {/* Headline numbers — what we've done, not what's left */}
       <section className="hero">
-        <div className="nums">
-          <div>
-            <div className="big">{count}</div>
-            <div className="lab">{count === 1 ? 'country' : 'countries'} together</div>
-          </div>
-          <div className="divider" />
-          <div>
-            <div className="big">{continentCount}</div>
-            <div className="lab">{continentCount === 1 ? 'continent' : 'continents'}</div>
-          </div>
-        </div>
-        <div className="conts">
-          {CONTINENTS.map((c) => {
-            const on = groups.some((g) => g.continent === c);
-            return (
-              <span key={c} className={`cont${on ? ' on' : ''}`}>
-                {on ? '✓ ' : ''}{c}
-              </span>
-            );
-          })}
-        </div>
+        <div className="big">{count}</div>
+        <div className="lab">{count === 1 ? 'country' : 'countries'} together</div>
       </section>
 
       <div className="mapwrap" ref={wrapRef}>
@@ -456,24 +427,21 @@ export default function Countries() {
         </div>
       </div>
 
-      {/* Our countries, grouped by continent */}
+      {/* Our countries */}
       <section className="ourlist">
         <div className="listhead">
-          <h2>Where we&apos;ve been</h2>
+          <h2>Our countries</h2>
           <span className={`sync ${sync}`}>{SYNC_LABEL[sync]}</span>
         </div>
-        {groups.length ? groups.map(({ continent, list }) => (
-          <div className="group" key={continent}>
-            <div className="ghead">{continent} <span>{list.length}</span></div>
-            <div className="chips">
-              {list.map((name) => (
-                <button type="button" className="chip" key={name} onClick={() => focusCountry(name)}>
-                  {name}
-                </button>
-              ))}
-            </div>
+        {chips.length ? (
+          <div className="chips">
+            {chips.map((name) => (
+              <button type="button" className="chip" key={name} onClick={() => focusCountry(name)}>
+                {name}
+              </button>
+            ))}
           </div>
-        )) : <div className="empty">No countries yet — add your first one below.</div>}
+        ) : <div className="empty">No countries yet — add your first one below.</div>}
         <button type="button" className="addbtn" onClick={openAdd}>+ Add a country</button>
       </section>
 
