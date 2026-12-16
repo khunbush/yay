@@ -155,6 +155,11 @@ export const memories2026 = {
       photos: ["/photos2026/oct10.jpg", "/photos2026/oct11.jpg", "/photos2026/oct12.jpg"]
     }
   ],
-  10: [], // November
+  10: [ // November
+    {
+      text: `this was the photo just before you came to surprise meee. eek kae mai gee mins i gor narja ork pai laewww but then u came to surprise meeee!!! omg kode tokjai torn t por i yelled ur namee, i was so confused cuz torn raek i gor ngong war tm life mun mai work and you were answering to me bab very weirdly. i swear loey war i never had a thought war u ja marr 55555555. tae torn hen gor d jai makk2222 t u marrrr. naruk kodeeee. ruk u ship haiyyyy`,
+      photos: ["/photos2026/nov1.jpg", "/photos2026/nov2.jpg", "/photos2026/nov3.jpg"]
+    }
+  ],
   11: [], // December
 };
