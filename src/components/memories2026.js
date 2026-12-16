@@ -145,6 +145,10 @@ export const memories2026 = {
     {
       text: `right after rao gor pai singapore loeyy puer pai doo f1. my first time but also ur first as wellll 5555555 good thing t afterward u actually liked it. singapore is always the first country t rao pai duay gunn and this time mae u allow hai mar kon diew duay 555555. sanook makk nhuey makk , lets go again next yearrrrr`,
       photos: ["/photos2026/oct5.jpg", "/photos2026/oct6.jpg"]
+    },
+    {
+      text: `Happy anniversary babeeeeeeeeeeeeeeeeeeeeeee. our 4th year together laewww and i gor ruk u mak kuen tookwun. mun pen pai dai ngaii i gor mai roo tae i kid war pror rao mun chai. tar koo uen gor narja buerr gun pai laeww. i ruk u mak2 loey naa. i mai roo ja pood yung ngai tae i ruk u mak and mee kwarm suk mak2 torn i dai yuu gub u, even through the highs and lows, i gor cant imagine life i laew without u laew. even if u arja pood mai d barng now and then, kwarm sai jai, nr , jingjai and kwarm ruk t u hai i mun mak gwar yur t i can look pas that. diew rao ja anniversary gun pai teung suk 80th anniversary loey maii. after our anniversary t rao gin momoji and fat kid buddy, rao gor pai huahin tor loeyyy 55555555. this month is no break`,
+      photos: ["/photos2026/oct7.jpg", "/photos2026/oct8.jpg", "/photos2026/oct9.jpg"]
     }
   ],
   10: [], // November
