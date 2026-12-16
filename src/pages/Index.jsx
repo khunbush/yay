@@ -9,8 +9,41 @@ import {
   CARD_SHADOW, EASE_ARRAY, SERIF, SANS, MONO, enter,
 } from '@/components/paperTheme';
 
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const YEAR_MIN = 2018;
+const YEAR_MAX = 2026;
+const ANSWER = { month: 9, day: 20, year: 2022 }; // Oct 20, 2022
+
+const daysIn = (month, year) => new Date(year, month + 1, 0).getDate();
+
+function DateSlider({ label, value, min, max, onChange, display }) {
+  const pct = ((value - min) / (max - min)) * 100;
+  return (
+    <div style={{ marginTop: 18 }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
+        <span style={{ fontFamily: MONO, fontSize: 10, letterSpacing: '.14em', color: MICRO }}>{label}</span>
+        <span style={{ fontFamily: SERIF, fontSize: 20, color: INK }}>{display}</span>
+      </div>
+      <input
+        type="range"
+        className="l26-slider"
+        aria-label={label}
+        aria-valuetext={String(display)}
+        min={min}
+        max={max}
+        step={1}
+        value={value}
+        onChange={(e) => onChange(Number(e.target.value))}
+        style={{ '--pct': `${pct}%`, '--fill': WAX_ROSE, marginTop: 4 }}
+      />
+    </div>
+  );
+}
+
 export default function Index() {
-  const [answer, setAnswer] = useState("");
+  const [month, setMonth] = useState(0);
+  const [day, setDay] = useState(1);
+  const [year, setYear] = useState(YEAR_MAX);
   const [showHint, setShowHint] = useState(false);
   const [showSuperHint, setShowSuperHint] = useState(false);
   const [error, setError] = useState(false);
@@ -23,9 +56,7 @@ export default function Index() {
 
   const handleUnlock = () => {
     if (isUnlocking) return;
-    const cleanedAnswer = answer.trim().toLowerCase();
-
-    if (cleanedAnswer === "avatar") {
+    if (month === ANSWER.month && day === ANSWER.day && year === ANSWER.year) {
       sessionStorage.setItem('bushy_meme_unlocked', 'true');
       setIsUnlocking(true);
       timers.current.push(
@@ -41,11 +72,9 @@ export default function Index() {
     }
   };
 
-  const handleKeyDown = (e) => {
-    if (e.key === 'Enter') {
-      handleUnlock();
-    }
-  };
+  const maxDay = daysIn(month, year);
+  const changeMonth = (m) => { setMonth(m); setDay((d) => Math.min(d, daysIn(m, year))); };
+  const changeYear = (y) => { setYear(y); setDay((d) => Math.min(d, daysIn(month, y))); };
 
   return (
     <div style={{ minHeight: '100vh', background: PAPER_BG, color: INK, fontFamily: SANS, overflow: 'hidden' }}>
@@ -95,28 +124,18 @@ export default function Index() {
           >
             <div style={{ fontFamily: MONO, fontSize: 11, letterSpacing: '.1em', color: MICRO }}>QUESTION No. 01</div>
             <p style={{ fontFamily: SERIF, fontStyle: 'italic', fontSize: 25, lineHeight: 1.3, marginTop: 10, textWrap: 'pretty' }}>
-              What movie did we first watch together?
+              When is our anniversary?
             </p>
-            <input
-              type="text"
-              placeholder="Type answer..."
-              value={answer}
-              onChange={(e) => setAnswer(e.target.value)}
-              onKeyDown={handleKeyDown}
-              autoComplete="off"
-              autoCorrect="off"
-              autoCapitalize="none"
-              spellCheck={false}
-              enterKeyHint="go"
-              className="placeholder:text-[#b9aecb]"
-              style={{
-                width: '100%', marginTop: 22, border: 'none',
-                borderBottom: `1.5px dashed ${error ? WAX_ROSE : DASHED}`, borderRadius: 0,
-                background: 'transparent', outline: 'none', fontFamily: SERIF, fontSize: 28,
-                textAlign: 'center', color: INK, padding: '4px 0 8px', boxSizing: 'border-box',
-                transition: 'border-color .2s',
-              }}
-            />
+            <div style={{
+              marginTop: 18, paddingBottom: 10, textAlign: 'center',
+              borderBottom: `1.5px dashed ${error ? WAX_ROSE : DASHED}`, transition: 'border-color .2s',
+              fontFamily: SERIF, fontSize: 34, lineHeight: 1.1, color: INK,
+            }}>
+              {MONTHS[month]} {day}, {year}
+            </div>
+            <DateSlider label="MONTH" value={month} min={0} max={11} onChange={changeMonth} display={MONTHS[month]} />
+            <DateSlider label="DAY" value={day} min={1} max={maxDay} onChange={setDay} display={day} />
+            <DateSlider label="YEAR" value={year} min={YEAR_MIN} max={YEAR_MAX} onChange={changeYear} display={year} />
             <AnimatePresence>
               {error && (
                 <motion.p
@@ -190,7 +209,7 @@ export default function Index() {
                 transition={{ duration: 0.35, ease: EASE_ARRAY }}
                 style={{ position: 'relative', fontFamily: SERIF, fontStyle: 'italic', fontSize: 22, color: HINT_BLUE }}
               >
-                think blue
+                think autumn 🍂
                 <span style={{
                   position: 'absolute', left: 0, bottom: 2, height: 1.5, background: HINT_BLUE,
                   animation: 'l26draw .6s .2s both',
@@ -234,7 +253,7 @@ export default function Index() {
                     👋
                   </motion.span>
                   <div>
-                    <p style={{ fontFamily: SERIF, fontSize: 19, lineHeight: 1.3 }}>It's a movie with tall blue aliens...</p>
+                    <p style={{ fontFamily: SERIF, fontSize: 19, lineHeight: 1.3 }}>Spooky season, a few years back...</p>
                     <p style={{ fontSize: 12, color: MUTED_2, marginTop: 3 }}>You know this one! 💙</p>
                   </div>
                 </motion.div>
