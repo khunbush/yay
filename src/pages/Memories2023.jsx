@@ -50,8 +50,7 @@ export default function Memories2023() {
           </motion.div>
         </Link>
         <div className="text-center">
-          <h2 className="text-lg font-bold text-slate-700">{memories2023.subtitle}</h2>
-          <p className="text-xs text-slate-400 font-medium tracking-wide">2023</p>
+          <h2 className="text-lg font-bold text-slate-700">2023</h2>
         </div>
         <div className="w-10" /> {/* Spacer for balance */}
       </motion.header>
@@ -152,13 +151,12 @@ export default function Memories2023() {
 
         {/* End Navigation */}
         <div className="pb-8 pt-6 space-y-3">
-          <p className="text-center text-slate-400 text-sm font-medium">the beginning of everything 🌱</p>
           <Link to={createPageUrl('Years')} onClick={playTapSound}>
             <motion.div whileTap={{ scale: 0.98 }}>
               <Button
                 className="w-full h-14 rounded-full bg-gradient-to-r from-emerald-300 to-sky-300 text-white font-medium text-lg hover:opacity-90 shadow-lg shadow-emerald-100 transition-all border-none"
               >
-                Back to Our Years
+                Back to Home
               </Button>
             </motion.div>
           </Link>
