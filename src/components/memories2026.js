@@ -141,6 +141,10 @@ export const memories2026 = {
     {
       text: `this month was so crazy, rao pai bab so many places and with no breaks loeyy 55555. first trip of the month gor pai macau loeyyyy. this time norn in the same room as everyone loeyyy tae gor chorb makkk. good food laew u gub ter for the whole day, shopping with terrr and cuddle with u. teung ja mai mee arai tum makk tae i gor yark mar talord loeyyy tae grengjaiiii. egg tart was too buss`,
       photos: ["/photos2026/oct1.jpg", "/photos2026/oct2.jpg", "/photos2026/oct3.jpg", "/photos2026/oct4.jpg"]
+    },
+    {
+      text: `right after rao gor pai singapore loeyy puer pai doo f1. my first time but also ur first as wellll 5555555 good thing t afterward u actually liked it. singapore is always the first country t rao pai duay gunn and this time mae u allow hai mar kon diew duay 555555. sanook makk nhuey makk , lets go again next yearrrrr`,
+      photos: ["/photos2026/oct5.jpg", "/photos2026/oct6.jpg"]
     }
   ],
   10: [], // November
