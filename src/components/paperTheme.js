@@ -1,4 +1,4 @@
-// Shared "paper & wax" look used by the entry pages (lock, soundtrack, years)
+// Shared "paper & wax" look used by the entry pages (lock, years)
 // and the 2026 envelopes.
 export const PAPER_BG = '#f6f0e7';
 export const LETTER = '#fffdf8';

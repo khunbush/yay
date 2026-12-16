@@ -125,7 +125,7 @@ export default function Index() {
         setTimeout(playThudSound, 260),
         setTimeout(() => setLeaving(true), 1100),
         setTimeout(() => {
-          navigate(createPageUrl('Soundtrack'));
+          navigate(createPageUrl('Years'));
         }, 1500)
       );
     } else {
