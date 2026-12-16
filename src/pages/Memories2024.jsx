@@ -121,7 +121,7 @@ export default function Memories2024() {
               <Button
                 className="w-full h-14 rounded-full bg-gradient-to-r from-sky-300 to-purple-300 text-white font-medium text-lg hover:opacity-90 shadow-lg shadow-purple-100 transition-all border-none"
               >
-                Back to Our Years
+                Back to Home
               </Button>
             </motion.div>
           </Link>
