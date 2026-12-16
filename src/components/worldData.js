@@ -94,3 +94,46 @@ export const MAP_FRAME = {
     [180, 79], [90, 79], [0, 79], [-90, 79], [-180, 79], [-180, -56],
   ]],
 };
+
+// Continent for each display name. Anything not listed is in Africa (every
+// remaining atlas / MICRO name is African or an Indian Ocean territory).
+// Turkey goes with Europe, the way most trips there are remembered.
+export const CONTINENTS = ['Europe', 'Asia', 'Africa', 'North America', 'South America', 'Oceania'];
+
+const BY_CONTINENT = {
+  Europe: [
+    'Albania', 'Andorra', 'Austria', 'Belarus', 'Belgium', 'Bosnia and Herzegovina', 'Bulgaria', 'Croatia',
+    'Cyprus', 'Northern Cyprus', 'Czech Republic', 'Denmark', 'Estonia', 'Finland', 'France', 'Germany',
+    'Greece', 'Hungary', 'Iceland', 'Ireland', 'Italy', 'Kosovo', 'Latvia', 'Liechtenstein', 'Lithuania',
+    'Luxembourg', 'Macedonia', 'Malta', 'Moldova', 'Monaco', 'Montenegro', 'Netherlands', 'Norway', 'Poland',
+    'Portugal', 'Romania', 'Russia', 'San Marino', 'Serbia', 'Slovakia', 'Slovenia', 'Spain', 'Sweden',
+    'Switzerland', 'Turkey', 'Ukraine', 'United Kingdom', 'Vatican City', 'Faroe Islands', 'Åland Islands',
+  ],
+  Asia: [
+    'Afghanistan', 'Armenia', 'Azerbaijan', 'Bahrain', 'Bangladesh', 'Bhutan', 'Brunei', 'Cambodia', 'China',
+    'Georgia', 'Hong Kong', 'India', 'Indonesia', 'Iran', 'Iraq', 'Israel', 'Japan', 'Jordan', 'Kazakhstan',
+    'Kuwait', 'Kyrgyzstan', 'Laos', 'Lebanon', 'Macau', 'Malaysia', 'Maldives', 'Mongolia', 'Myanmar', 'Nepal',
+    'North Korea', 'Oman', 'Pakistan', 'Palestine', 'Philippines', 'Qatar', 'Saudi Arabia', 'Singapore',
+    'South Korea', 'Sri Lanka', 'Syria', 'Taiwan', 'Tajikistan', 'Thailand', 'Timor-Leste', 'Turkmenistan',
+    'United Arab Emirates', 'Uzbekistan', 'Vietnam', 'Yemen',
+  ],
+  'North America': [
+    'Canada', 'United States', 'Mexico', 'Greenland', 'Guatemala', 'Belize', 'Honduras', 'El Salvador',
+    'Nicaragua', 'Costa Rica', 'Panama', 'Cuba', 'Jamaica', 'Haiti', 'Dominican Republic', 'Bahamas',
+    'Puerto Rico', 'Trinidad and Tobago', 'Barbados', 'Saint Lucia', 'Grenada', 'Antigua and Barbuda', 'Bermuda',
+  ],
+  'South America': [
+    'Argentina', 'Bolivia', 'Brazil', 'Chile', 'Colombia', 'Ecuador', 'Guyana', 'Paraguay', 'Peru', 'Suriname',
+    'Uruguay', 'Venezuela', 'Falkland Islands',
+  ],
+  Oceania: [
+    'Australia', 'New Zealand', 'Fiji', 'Papua New Guinea', 'Solomon Islands', 'Vanuatu', 'New Caledonia',
+    'Samoa', 'Tonga',
+  ],
+};
+
+const CONTINENT_BY_NAME = Object.fromEntries(
+  Object.entries(BY_CONTINENT).flatMap(([c, list]) => list.map((n) => [n, c]))
+);
+
+export const continentOf = (name) => CONTINENT_BY_NAME[name] || 'Africa';

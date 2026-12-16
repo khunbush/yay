@@ -9,7 +9,7 @@ import { feature } from 'topojson-client';
 import { ChevronLeft } from 'lucide-react';
 import { createPageUrl } from '@/utils';
 import { playTapSound } from '@/components/SoundUtils';
-import { ALIAS, ATLAS_URL, MAP_FRAME, MICRO, TOTAL_WORLD } from '@/components/worldData';
+import { ALIAS, ATLAS_URL, CONTINENTS, MAP_FRAME, MICRO, continentOf } from '@/components/worldData';
 import { fetchShared, pushShared, readCache, readMeta, writeCache } from '@/lib/countriesStore';
 import './Countries.css';
 
@@ -19,6 +19,34 @@ const SYNC_LABEL = {
   offline: 'offline · saved here',
   local: 'this device only',
 };
+
+// Screen-space box around a set of countries (tiny ones fall back to a point).
+function boundsOf(list, bounds, proj) {
+  let x0 = Infinity; let y0 = Infinity; let x1 = -Infinity; let y1 = -Infinity;
+  list.forEach((n) => {
+    let b = bounds[n];
+    if (!b && MICRO[n] && proj) {
+      const [x, y] = proj(MICRO[n]);
+      b = [[x - 4, y - 4], [x + 4, y + 4]];
+    }
+    if (!b) return;
+    x0 = Math.min(x0, b[0][0]); y0 = Math.min(y0, b[0][1]);
+    x1 = Math.max(x1, b[1][0]); y1 = Math.max(y1, b[1][1]);
+  });
+  return Number.isFinite(x0) ? [[x0, y0], [x1, y1]] : null;
+}
+
+// Zoom transform that fits a box into the map with some breathing room.
+function transformFor(box, W, H, maxK = 8) {
+  if (!box) return zoomIdentity;
+  const [[x0, y0], [x1, y1]] = box;
+  const dx = Math.max(x1 - x0, 20);
+  const dy = Math.max(y1 - y0, 20);
+  const k = Math.max(1, Math.min(maxK, 0.82 / Math.max(dx / W, dy / H)));
+  const cx = (x0 + x1) / 2;
+  const cy = (y0 + y1) / 2;
+  return zoomIdentity.translate(W / 2, H / 2).scale(k).translate(-cx, -cy);
+}
 
 export default function Countries() {
   const navigate = useNavigate();
@@ -34,6 +62,7 @@ export default function Countries() {
   const [mapFailed, setMapFailed] = useState(false);
   const [size, setSize] = useState(null);
   const [ready, setReady] = useState(false);
+  const [view, setView] = useState('ours');
 
   const wrapRef = useRef(null);
   const svgRef = useRef(null);
@@ -43,6 +72,10 @@ export default function Countries() {
   const projRef = useRef(null);
   const zoomRef = useRef(null);
   const centroidsRef = useRef({});
+  const boundsRef = useRef({});
+  const kRef = useRef(1);
+  const visitedRef = useRef(visited);
+  visitedRef.current = visited;
   const toastTimerRef = useRef(null);
   const aliveRef = useRef(true);
   const unconfiguredRef = useRef(false);
@@ -184,15 +217,15 @@ export default function Countries() {
     projRef.current = proj;
 
     const zoomBehavior = d3Zoom()
-      .scaleExtent([1, 10])
+      .scaleExtent([1, 12])
       .translateExtent([[0, 0], [W, H]])
-      .on('zoom', (ev) => { g.attr('transform', ev.transform); });
+      .on('zoom', (ev) => {
+        g.attr('transform', ev.transform);
+        kRef.current = ev.transform.k;
+        gPins.selectAll('g.pin').attr('transform', (d) => `translate(${d.p[0]},${d.p[1]}) scale(${1 / ev.transform.k})`);
+      });
     zoomRef.current = zoomBehavior;
     svg.call(zoomBehavior);
-    svg.call(
-      zoomBehavior.transform,
-      zoomIdentity.translate(W * 0.5, H * 0.5).scale(1.3).translate(-W * 0.52, -H * 0.5)
-    );
 
     let cancelled = false;
     let hintTimer;
@@ -221,10 +254,11 @@ export default function Countries() {
         }
 
         const centroids = {};
+        const bounds = {};
         gLand.selectAll('path').data(features).join('path')
           .attr('class', 'country')
           .attr('d', path)
-          .each(function each(f) { centroids[f.__name] = path.centroid(f); })
+          .each(function each(f) { centroids[f.__name] = path.centroid(f); bounds[f.__name] = path.bounds(f); })
           .on('pointerdown', function down(ev) { this.__p = [ev.clientX, ev.clientY]; })
           .on('pointerup', function up(ev, f) {
             const p = this.__p;
@@ -235,6 +269,8 @@ export default function Countries() {
             openDetail(f.__name);
           });
         centroidsRef.current = centroids;
+        boundsRef.current = bounds;
+        svg.call(zoomBehavior.transform, transformFor(boundsOf([...visitedRef.current], bounds, proj), W, H));
 
         setNames(
           [...new Set([...features.map((f) => f.__name), ...Object.keys(MICRO)])]
@@ -276,20 +312,18 @@ export default function Countries() {
 
     const pin = gPins.selectAll('g.pin').data(pts, (d) => d.n);
     const enter = pin.enter().append('g').attr('class', 'pin');
-    enter.filter((d) => !!MICRO[d.n])
-      .append('circle').attr('class', 'halo').attr('r', 0)
-      .transition().duration(400)
-      .attr('r', 3.4);
-    enter.append('line').attr('y1', 0).attr('y2', 0)
+    enter.append('circle').attr('class', 'head').attr('r', 0)
       .transition().duration(360)
-      .attr('y2', -5);
-    enter.append('circle').attr('class', 'head').attr('cy', -5).attr('r', 0)
-      .transition().delay(120).duration(320)
-      .attr('r', 1.8);
-    enter.append('circle').attr('class', 'hit').attr('r', 9)
+      .attr('r', 5.5);
+    enter.append('circle').attr('class', 'hit').attr('r', 16)
       .on('click', (ev, d) => { playTapSound(); openDetail(d.n); });
     pin.exit().remove();
-    gPins.selectAll('g.pin').attr('transform', (d) => `translate(${d.p[0]},${d.p[1]})`);
+    const k = kRef.current;
+    gPins.selectAll('g.pin')
+      .classed('sel', (d) => d.n === current)
+      .attr('transform', (d) => `translate(${d.p[0]},${d.p[1]}) scale(${1 / k})`)
+      .raise();
+    gPins.selectAll('g.pin.sel').raise();
   }, [visited, current, ready, pointFor, openDetail]);
 
   const zoomBy = useCallback((k) => {
@@ -300,11 +334,45 @@ export default function Countries() {
     svg.transition().duration(320).call(behavior.scaleBy, k);
   }, []);
 
+  const flyTo = useCallback((box, maxK) => {
+    const svg = svgSelRef.current;
+    const behavior = zoomRef.current;
+    if (!svg || !behavior || !size) return;
+    svg.transition().duration(650).call(behavior.transform, transformFor(box, size.W, size.H, maxK));
+  }, [size]);
+
+  const showOurs = useCallback(() => {
+    playTapSound();
+    setView('ours');
+    flyTo(boundsOf([...visited], boundsRef.current, projRef.current));
+  }, [flyTo, visited]);
+
+  const showWorld = useCallback(() => {
+    playTapSound();
+    setView('world');
+    flyTo(null);
+  }, [flyTo]);
+
+  const focusCountry = useCallback((name) => {
+    playTapSound();
+    setView(null);
+    wrapRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    flyTo(boundsOf([name], boundsRef.current, projRef.current), 5);
+    openDetail(name);
+  }, [flyTo, openDetail]);
+
   /* ---------------- ui ---------------- */
 
   const count = visited.size;
-  const pct = Math.round((count / TOTAL_WORLD) * 1000) / 10;
-  const chips = useMemo(() => [...visited].sort(), [visited]);
+  const groups = useMemo(() => {
+    const by = {};
+    [...visited].sort((a, b) => a.localeCompare(b)).forEach((n) => {
+      const c = continentOf(n);
+      (by[c] = by[c] || []).push(n);
+    });
+    return CONTINENTS.filter((c) => by[c]).map((c) => ({ continent: c, list: by[c] }));
+  }, [visited]);
+  const continentCount = groups.length;
 
   const listed = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -329,8 +397,8 @@ export default function Countries() {
   }, []);
 
   const meta = isOn
-    ? `One of our ${count} countries`
-    : (current && MICRO[current] ? 'Pinned on the map' : 'Tap the map anytime to change this');
+    ? `${continentOf(current)} · one of our ${count} countries`
+    : `${current ? continentOf(current) : ''} · not been yet`;
 
   return (
     <div className="ours">
@@ -339,73 +407,75 @@ export default function Countries() {
           type="button"
           className="back"
           onClick={() => { playTapSound(); navigate(createPageUrl('Years')); }}
-          aria-label="Back to our years"
+          aria-label="Back to home"
         >
           <ChevronLeft size={16} />
           Back
         </button>
-        <div className="eyebrow">
-          Us, so far
-          <span className={`sync ${sync}`}>{SYNC_LABEL[sync]}</span>
-        </div>
-        <h1>Countries we&apos;ve<br />been <em>together</em></h1>
+        <h1>Our <em>travel</em> map</h1>
       </header>
 
-      <div className="stats">
-        <div className="stat">
-          <div className="num">{count}</div>
-          <div className="lab">countries visited</div>
+      {/* Headline numbers — what we've done, not what's left */}
+      <section className="hero">
+        <div className="nums">
+          <div>
+            <div className="big">{count}</div>
+            <div className="lab">{count === 1 ? 'country' : 'countries'} together</div>
+          </div>
+          <div className="divider" />
+          <div>
+            <div className="big">{continentCount}</div>
+            <div className="lab">{continentCount === 1 ? 'continent' : 'continents'}</div>
+          </div>
         </div>
-        <div className="stat">
-          <div className="num">{pct}%</div>
-          <div className="lab">of the world</div>
-          <div className="track"><i style={{ width: `${Math.max(2, pct * 3)}%` }} /></div>
+        <div className="conts">
+          {CONTINENTS.map((c) => {
+            const on = groups.some((g) => g.continent === c);
+            return (
+              <span key={c} className={`cont${on ? ' on' : ''}`}>
+                {on ? '✓ ' : ''}{c}
+              </span>
+            );
+          })}
         </div>
-      </div>
+      </section>
 
       <div className="mapwrap" ref={wrapRef}>
         <svg ref={svgRef} />
-        <div className={`hint${hintGone ? ' gone' : ''}`}>
-          {mapFailed ? 'Map data unavailable offline' : 'Tap a country · pinch to zoom'}
-        </div>
-        <div className="legend">
-          <div><span className="dot" style={{ background: 'var(--coral)' }} />Been there</div>
-          <div>
-            <span
-              className="dot"
-              style={{ background: 'var(--land)', outline: '1px solid var(--land-line)', outlineOffset: '-1px' }}
-            />
-            Not yet
-          </div>
-          <div>
-            <span
-              className="dot"
-              style={{ background: 'var(--teal-wash)', border: '1px solid var(--teal)', borderRadius: '99px' }}
-            />
-            Small places
-          </div>
+        <div className="seg" role="group" aria-label="Map view">
+          <button type="button" className={view === 'ours' ? 'on' : ''} onClick={showOurs}>Our places</button>
+          <button type="button" className={view === 'world' ? 'on' : ''} onClick={showWorld}>Whole world</button>
         </div>
         <div className="zoomers">
           <button type="button" onClick={() => zoomBy(1.7)} aria-label="Zoom in">+</button>
           <button type="button" onClick={() => zoomBy(1 / 1.7)} aria-label="Zoom out">−</button>
         </div>
-        <div className="rail">
-          <div className="chipscroll">
-            {chips.map((name, i) => (
-              <button
-                type="button"
-                className="chip"
-                key={name}
-                onClick={() => { playTapSound(); openDetail(name); }}
-              >
-                {name}
-                <span className="n">{String(i + 1).padStart(2, '0')}</span>
-              </button>
-            ))}
-          </div>
-          <button type="button" className="fab" onClick={openAdd} aria-label="Add a country">+</button>
+        <div className="legend"><span className="pinkey" />Been together</div>
+        <div className={`hint${hintGone ? ' gone' : ''}`}>
+          {mapFailed ? 'Map data unavailable offline' : 'Tap a country · pinch to zoom'}
         </div>
       </div>
+
+      {/* Our countries, grouped by continent */}
+      <section className="ourlist">
+        <div className="listhead">
+          <h2>Where we&apos;ve been</h2>
+          <span className={`sync ${sync}`}>{SYNC_LABEL[sync]}</span>
+        </div>
+        {groups.length ? groups.map(({ continent, list }) => (
+          <div className="group" key={continent}>
+            <div className="ghead">{continent} <span>{list.length}</span></div>
+            <div className="chips">
+              {list.map((name) => (
+                <button type="button" className="chip" key={name} onClick={() => focusCountry(name)}>
+                  {name}
+                </button>
+              ))}
+            </div>
+          </div>
+        )) : <div className="empty">No countries yet — add your first one below.</div>}
+        <button type="button" className="addbtn" onClick={openAdd}>+ Add a country</button>
+      </section>
 
       <div
         className={`scrim${sheet ? ' show' : ''}`}
