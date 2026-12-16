@@ -149,6 +149,10 @@ export const memories2026 = {
     {
       text: `Happy anniversary babeeeeeeeeeeeeeeeeeeeeeee. our 4th year together laewww and i gor ruk u mak kuen tookwun. mun pen pai dai ngaii i gor mai roo tae i kid war pror rao mun chai. tar koo uen gor narja buerr gun pai laeww. i ruk u mak2 loey naa. i mai roo ja pood yung ngai tae i ruk u mak and mee kwarm suk mak2 torn i dai yuu gub u, even through the highs and lows, i gor cant imagine life i laew without u laew. even if u arja pood mai d barng now and then, kwarm sai jai, nr , jingjai and kwarm ruk t u hai i mun mak gwar yur t i can look pas that. diew rao ja anniversary gun pai teung suk 80th anniversary loey maii. after our anniversary t rao gin momoji and fat kid buddy, rao gor pai huahin tor loeyyy 55555555. this month is no break`,
       photos: ["/photos2026/oct7.jpg", "/photos2026/oct8.jpg", "/photos2026/oct9.jpg"]
+    },
+    {
+      text: `end of the month, i pai japan and korea yaow loeyy. like almost 10 nightssss. at first, i gor glua war rao ja talor gunn tae u narukk makkk, mai mee bon mai mee ngee ngow loeyyy. naruk sood2222222. bab nee i gor ying kid teung ter kao pai yhai laew yark reeb glub mar har u loeyyyyyy. i sue hai u tem loey hahahahhaa.`,
+      photos: ["/photos2026/oct10.jpg", "/photos2026/oct11.jpg", "/photos2026/oct12.jpg"]
     }
   ],
   10: [], // November
