@@ -16,29 +16,92 @@ const ANSWER = { month: 9, day: 20, year: 2022 }; // Oct 20, 2022
 
 const daysIn = (month, year) => new Date(year, month + 1, 0).getDate();
 
-function DateSlider({ label, value, min, max, onChange, display }) {
-  const pct = ((value - min) / (max - min)) * 100;
+const ITEM_H = 40;
+const VISIBLE = 5; // rows shown in each wheel
+
+// iOS-style vertical picker column: scroll / flick, snaps to the centre row.
+function WheelColumn({ label, items, index, onChange, width }) {
+  const ref = useRef(null);
+  const settle = useRef(null);
+  const [live, setLive] = useState(index);
+
+  // Keep scroll position in sync when the value changes from outside
+  // (e.g. day clamped from 31 to 30 after a month change).
+  useEffect(() => {
+    const el = ref.current;
+    if (el && Math.round(el.scrollTop / ITEM_H) !== index) {
+      el.scrollTop = index * ITEM_H;
+    }
+    setLive(index);
+  }, [index, items.length]);
+
+  useEffect(() => () => clearTimeout(settle.current), []);
+
+  const handleScroll = () => {
+    const el = ref.current;
+    const i = Math.max(0, Math.min(items.length - 1, Math.round(el.scrollTop / ITEM_H)));
+    setLive(i);
+    clearTimeout(settle.current);
+    settle.current = setTimeout(() => { if (i !== index) onChange(i); }, 90);
+  };
+
+  const pad = ((VISIBLE - 1) / 2) * ITEM_H;
+  const fade = 'linear-gradient(to bottom, transparent 0, #000 38%, #000 62%, transparent 100%)';
+
   return (
-    <div style={{ marginTop: 18 }}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
-        <span style={{ fontFamily: MONO, fontSize: 10, letterSpacing: '.14em', color: MICRO }}>{label}</span>
-        <span style={{ fontFamily: SERIF, fontSize: 20, color: INK }}>{display}</span>
+    <div style={{ width, flexShrink: 0 }}>
+      <div style={{ fontFamily: MONO, fontSize: 10, letterSpacing: '.14em', color: MICRO, textAlign: 'center', marginBottom: 6 }}>
+        {label}
       </div>
-      <input
-        type="range"
-        className="l26-slider"
+      <div
+        ref={ref}
+        role="listbox"
         aria-label={label}
-        aria-valuetext={String(display)}
-        min={min}
-        max={max}
-        step={1}
-        value={value}
-        onChange={(e) => onChange(Number(e.target.value))}
-        style={{ '--pct': `${pct}%`, '--fill': WAX_ROSE, marginTop: 4 }}
-      />
+        tabIndex={0}
+        onScroll={handleScroll}
+        onKeyDown={(e) => {
+          if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+            e.preventDefault();
+            const next = Math.max(0, Math.min(items.length - 1, index + (e.key === 'ArrowDown' ? 1 : -1)));
+            ref.current.scrollTo({ top: next * ITEM_H, behavior: 'smooth' });
+          }
+        }}
+        className="l26-wheel"
+        style={{
+          height: ITEM_H * VISIBLE, overflowY: 'scroll', scrollSnapType: 'y mandatory',
+          WebkitMaskImage: fade, maskImage: fade, outline: 'none',
+          overscrollBehavior: 'contain', WebkitOverflowScrolling: 'touch',
+        }}
+      >
+        <div style={{ height: pad }} />
+        {items.map((it, i) => {
+          const d = Math.abs(i - live);
+          return (
+            <div
+              key={it}
+              role="option"
+              aria-selected={i === live}
+              onClick={() => ref.current.scrollTo({ top: i * ITEM_H, behavior: 'smooth' })}
+              style={{
+                height: ITEM_H, display: 'flex', alignItems: 'center', justifyContent: 'center',
+                scrollSnapAlign: 'center', cursor: 'pointer', userSelect: 'none',
+                fontFamily: SERIF, fontSize: d === 0 ? 28 : 22, color: d === 0 ? INK : MUTED_2,
+                opacity: d === 0 ? 1 : d === 1 ? 0.7 : 0.4,
+                transition: 'font-size .15s, color .15s, opacity .15s',
+              }}
+            >
+              {it}
+            </div>
+          );
+        })}
+        <div style={{ height: pad }} />
+      </div>
     </div>
   );
 }
+
+const MONTH_ITEMS = MONTHS;
+const YEAR_ITEMS = Array.from({ length: YEAR_MAX - YEAR_MIN + 1 }, (_, i) => YEAR_MIN + i);
 
 export default function Index() {
   const [month, setMonth] = useState(0);
@@ -73,6 +136,7 @@ export default function Index() {
   };
 
   const maxDay = daysIn(month, year);
+  const dayItems = Array.from({ length: maxDay }, (_, i) => i + 1);
   const changeMonth = (m) => { setMonth(m); setDay((d) => Math.min(d, daysIn(m, year))); };
   const changeYear = (y) => { setYear(y); setDay((d) => Math.min(d, daysIn(month, y))); };
 
@@ -127,15 +191,21 @@ export default function Index() {
               When is our anniversary?
             </p>
             <div style={{
-              marginTop: 18, paddingBottom: 10, textAlign: 'center',
+              position: 'relative', marginTop: 18, paddingBottom: 6,
               borderBottom: `1.5px dashed ${error ? WAX_ROSE : DASHED}`, transition: 'border-color .2s',
-              fontFamily: SERIF, fontSize: 34, lineHeight: 1.1, color: INK,
             }}>
-              {MONTHS[month]} {day}, {year}
+              {/* Centre selection band */}
+              <div style={{
+                position: 'absolute', left: 0, right: 0, top: 22 + ITEM_H * 2, height: ITEM_H,
+                borderRadius: 10, background: 'rgba(214,120,140,.10)',
+                boxShadow: 'inset 0 0 0 1px rgba(214,120,140,.25)', pointerEvents: 'none',
+              }} />
+              <div style={{ position: 'relative', display: 'flex', justifyContent: 'space-between', gap: 4 }}>
+                <WheelColumn label="MONTH" items={MONTH_ITEMS} index={month} onChange={changeMonth} width="34%" />
+                <WheelColumn label="DAY" items={dayItems} index={day - 1} onChange={(i) => setDay(i + 1)} width="26%" />
+                <WheelColumn label="YEAR" items={YEAR_ITEMS} index={year - YEAR_MIN} onChange={(i) => changeYear(YEAR_MIN + i)} width="36%" />
+              </div>
             </div>
-            <DateSlider label="MONTH" value={month} min={0} max={11} onChange={changeMonth} display={MONTHS[month]} />
-            <DateSlider label="DAY" value={day} min={1} max={maxDay} onChange={setDay} display={day} />
-            <DateSlider label="YEAR" value={year} min={YEAR_MIN} max={YEAR_MAX} onChange={changeYear} display={year} />
             <AnimatePresence>
               {error && (
                 <motion.p
