@@ -159,6 +159,10 @@ export const memories2026 = {
     {
       text: `this was the photo just before you came to surprise meee. eek kae mai gee mins i gor narja ork pai laewww but then u came to surprise meeee!!! omg kode tokjai torn t por i yelled ur namee, i was so confused cuz torn raek i gor ngong war tm life mun mai work and you were answering to me bab very weirdly. i swear loey war i never had a thought war u ja marr 55555555. tae torn hen gor d jai makk2222 t u marrrr. naruk kodeeee. ruk u ship haiyyyy`,
       photos: ["/photos2026/nov1.jpg", "/photos2026/nov2.jpg", "/photos2026/nov3.jpg"]
+    },
+    {
+      text: `another month, another macau tripppp 555555. i pai boi jon i kid war por mae u narja ngong laa war tm i mar took krung loeyy :((. regardless, i gor enjoy muen derrmm, food gor aroi ship haiy muen dermm but most importantly, i dai gord , dern len and yuu gub ter tung wun loeyyyyy. also unnee sticker rerm ja pen addict laeww muen pickleball loeyy.`,
+      photos: ["/photos2026/nov4.jpg", "/photos2026/nov5.jpg", "/photos2026/nov6.jpg"]
     }
   ],
   11: [], // December
