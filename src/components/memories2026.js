@@ -137,7 +137,12 @@ export const memories2026 = {
       photos: ["/photos2026/sep8.jpg", "/photos2026/sep9.jpg", "/photos2026/sep10.jpg"]
     }
   ],
-  9: [], // October
+  9: [ // October
+    {
+      text: `this month was so crazy, rao pai bab so many places and with no breaks loeyy 55555. first trip of the month gor pai macau loeyyyy. this time norn in the same room as everyone loeyyy tae gor chorb makkk. good food laew u gub ter for the whole day, shopping with terrr and cuddle with u. teung ja mai mee arai tum makk tae i gor yark mar talord loeyyy tae grengjaiiii. egg tart was too buss`,
+      photos: ["/photos2026/oct1.jpg", "/photos2026/oct2.jpg", "/photos2026/oct3.jpg", "/photos2026/oct4.jpg"]
+    }
+  ],
   10: [], // November
   11: [], // December
 };
