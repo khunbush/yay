@@ -94,7 +94,7 @@ export default function DaysTogether() {
       }} />
 
       <div style={{ position: 'relative', fontFamily: MONO, fontSize: 11, letterSpacing: '.16em', color: MICRO }}>
-        POSTMARKED 20 · 10 · 2022
+        20 · 10 · 2022
       </div>
 
       <div style={{

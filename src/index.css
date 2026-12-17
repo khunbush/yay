@@ -108,3 +108,8 @@
 @keyframes l26sheen { 0% { transform: translateX(-120%); } 60%, 100% { transform: translateX(220%); } }
 @keyframes l26draw { from { width: 0; } to { width: 100%; } }
 @keyframes l26ring { from { transform: translate(-50%, -50%) rotate(0); } to { transform: translate(-50%, -50%) rotate(360deg); } }
+
+
+/* Anniversary date wheels */
+.l26-wheel { scrollbar-width: none; }
+.l26-wheel::-webkit-scrollbar { display: none; }

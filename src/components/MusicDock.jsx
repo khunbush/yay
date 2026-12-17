@@ -7,9 +7,9 @@ import { Play, Pause, SkipForward } from "lucide-react";
 import { INK, SEALS, SANS, RECORD_BG, EASE_ARRAY } from '@/components/paperTheme';
 
 // Floating mini-player pill shown on every page once a song has been chosen.
-// Hidden on the lock screen, the soundtrack picker, and the map page — that
+// Hidden on the lock screen and the map page — that
 // one has its own bottom rail the dock would sit on top of.
-const HIDDEN_PATHS = ['/Index', '/Soundtrack', '/Countries'];
+const HIDDEN_PATHS = ['/Index', '/Countries'];
 
 // 44px tap area around a 36px circle
 const dockButton = {

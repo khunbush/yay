@@ -10,16 +10,38 @@ import {
 } from '@/components/paperTheme';
 
 // Envelope colours run 2023 → 2026 as sage, sky, lilac, rose
-const ENVELOPE_ORDER = [3, 2, 1, 0];
-
-const years = [
-  { year: "2023", page: "Memories2023" },
-  { year: "2024", page: "Memories2024" },
-  { year: "2025", page: "Overview" },
-  { year: "2026", page: "Overview?year=2026" },
+const PAST = [
+  { year: "2023", page: "Memories2023", c: 3 },
+  { year: "2024", page: "Memories2024", c: 2 },
+  { year: "2025", page: "Overview", c: 1 },
 ];
+const CURRENT = { year: "2026", page: "Overview?year=2026", c: 0 };
 
 const ROW_SHADOW = '0 14px 26px -20px rgba(70,50,90,.55), 0 0 0 1px rgba(80,60,100,.05)';
+const HERO_SHADOW = '0 26px 44px -22px rgba(170,70,90,.55), 0 0 0 1px rgba(80,60,100,.06)';
+
+const linkStyle = { display: 'block', WebkitTapHighlightColor: 'transparent' };
+const sectionLabel = {
+  fontFamily: MONO, fontSize: 11, letterSpacing: '.16em', color: MICRO, margin: '0 4px 10px',
+};
+
+function Seal({ c, size, fontSize, pulse, top = '58%', children }) {
+  return (
+    <div style={{
+      position: 'absolute', top, left: '50%', transform: 'translate(-50%,-50%)',
+    }}>
+      <div style={{
+        width: size, height: size, borderRadius: '50%', background: SEALS[c],
+        boxShadow: 'inset 0 0 0 4px rgba(255,255,255,.22), 0 4px 8px rgba(80,40,60,.3)',
+        display: 'flex', alignItems: 'center', justifyContent: 'center',
+        fontFamily: SERIF, fontSize, color: '#fff',
+        animation: pulse ? 'l26pulse 2.5s ease-in-out infinite' : undefined,
+      }}>
+        {children}
+      </div>
+    </div>
+  );
+}
 
 export default function Years() {
   const navigate = useNavigate();
@@ -50,51 +72,74 @@ export default function Years() {
 
         <h1 style={{ fontFamily: SERIF, fontWeight: 400, fontSize: 32, margin: '34px 4px 14px' }}>Memories</h1>
 
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-          {years.map(({ year, page }, index) => {
-            const c = ENVELOPE_ORDER[index];
-            const big = year === "2026";
-            const seal = big ? 50 : 34;
-            return (
-              <motion.div key={year} {...enter(0.15 + index * 0.08)}>
-                <Link to={createPageUrl(page)} onClick={playTapSound} style={{ display: 'block', WebkitTapHighlightColor: 'transparent' }}>
-                  <motion.div
-                    whileTap={{ scale: 0.98 }}
-                    style={{
-                      position: 'relative', height: big ? 150 : 92, borderRadius: 16, background: PAPERS[c],
-                      boxShadow: ROW_SHADOW, overflow: 'hidden', color: INK,
-                    }}
-                  >
-                    <div style={{
-                      position: 'absolute', left: 0, right: 0, top: 0, height: '58%', background: FLAPS[c],
-                      clipPath: 'polygon(0 0,100% 0,50% 100%)',
-                    }} />
-                    <div style={{
-                      position: 'absolute', top: '58%', left: '50%', transform: 'translate(-50%,-50%)',
-                      width: seal, height: seal, borderRadius: '50%', background: SEALS[c],
-                      boxShadow: 'inset 0 0 0 4px rgba(255,255,255,.22), 0 4px 8px rgba(80,40,60,.3)',
-                      display: 'flex', alignItems: 'center', justifyContent: 'center',
-                      fontFamily: SERIF, fontSize: big ? 22 : 15, color: '#fff',
-                    }}>
-                      {year.slice(2)}
-                    </div>
-                    <h3 style={{
-                      position: 'absolute', left: 20, bottom: 12, fontFamily: SERIF, fontWeight: 400,
-                      fontSize: big ? 42 : 28, lineHeight: 1,
-                    }}>
-                      {year}
-                    </h3>
-                    <span style={{ position: 'absolute', right: 18, bottom: 16, fontSize: 12, fontWeight: 600, color: MUTED }}>
-                      {big ? 'new letters ›' : '›'}
-                    </span>
-                  </motion.div>
-                </Link>
-              </motion.div>
-            );
-          })}
+        {/* This year — the highlight */}
+        <div style={sectionLabel}>THIS YEAR</div>
+        <motion.div {...enter(0.15)}>
+          <Link to={createPageUrl(CURRENT.page)} onClick={playTapSound} style={linkStyle}>
+            <motion.div
+              whileTap={{ scale: 0.98 }}
+              style={{
+                position: 'relative', height: 230, borderRadius: 20, background: PAPERS[CURRENT.c],
+                boxShadow: HERO_SHADOW, overflow: 'hidden', color: INK,
+              }}
+            >
+              <div style={{
+                position: 'absolute', left: 0, right: 0, top: 0, height: '58%', background: FLAPS[CURRENT.c],
+                clipPath: 'polygon(0 0,100% 0,50% 100%)',
+              }} />
+              <Seal c={CURRENT.c} size={70} fontSize={28} pulse>{CURRENT.year.slice(2)}</Seal>
+              <div style={{
+                position: 'absolute', right: 16, top: 14, padding: '4px 10px', borderRadius: 99,
+                background: SEALS[CURRENT.c], color: '#fff', fontFamily: MONO, fontSize: 10, letterSpacing: '.14em',
+              }}>
+                NEW!
+              </div>
+              <h3 style={{
+                position: 'absolute', left: 22, bottom: 16, fontFamily: SERIF, fontWeight: 400,
+                fontSize: 56, lineHeight: 1,
+              }}>
+                {CURRENT.year}
+              </h3>
+              <span style={{ position: 'absolute', right: 20, bottom: 22, fontSize: 13, fontWeight: 600, color: MUTED }}>
+                Open ›
+              </span>
+            </motion.div>
+          </Link>
+        </motion.div>
 
+        {/* Past years — smaller, side by side */}
+        <div style={{ ...sectionLabel, marginTop: 28 }}>PAST YEARS</div>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 10 }}>
+          {PAST.map(({ year, page, c }, index) => (
+            <motion.div key={year} {...enter(0.25 + index * 0.08)}>
+              <Link to={createPageUrl(page)} onClick={playTapSound} style={linkStyle}>
+                <motion.div
+                  whileTap={{ scale: 0.97 }}
+                  style={{
+                    position: 'relative', height: 112, borderRadius: 14, background: PAPERS[c],
+                    boxShadow: ROW_SHADOW, overflow: 'hidden', color: INK,
+                  }}
+                >
+                  <div style={{
+                    position: 'absolute', left: 0, right: 0, top: 0, height: '48%', background: FLAPS[c],
+                    clipPath: 'polygon(0 0,100% 0,50% 100%)',
+                  }} />
+                  <Seal c={c} size={30} fontSize={13} top="48%">{year.slice(2)}</Seal>
+                  <h3 style={{
+                    position: 'absolute', left: 0, right: 0, bottom: 8, textAlign: 'center',
+                    fontFamily: SERIF, fontWeight: 400, fontSize: 21, lineHeight: 1,
+                  }}>
+                    {year}
+                  </h3>
+                </motion.div>
+              </Link>
+            </motion.div>
+          ))}
+        </div>
+
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 12, marginTop: 22 }}>
           {/* Our Map postcard */}
-          <motion.div {...enter(0.15 + years.length * 0.08)} style={{ marginTop: 6 }}>
+          <motion.div {...enter(0.5)}>
             <Link to={createPageUrl('Countries')} onClick={playTapSound} style={{ display: 'block', WebkitTapHighlightColor: 'transparent' }}>
               <motion.div
                 whileTap={{ scale: 0.98 }}
@@ -112,7 +157,6 @@ export default function Years() {
                   style={{ width: 96, height: 72, flex: '0 0 96px', borderRadius: 8, objectFit: 'cover', background: '#e4ecf2' }}
                 />
                 <div style={{ flex: 1, minWidth: 0 }}>
-                  <div style={{ fontFamily: MONO, fontSize: 10, letterSpacing: '.14em', color: MICRO }}>POSTCARD</div>
                   <h3 style={{ fontFamily: SERIF, fontWeight: 400, fontSize: 26, lineHeight: 1.1 }}>Our Map</h3>
                 </div>
                 <div style={{
