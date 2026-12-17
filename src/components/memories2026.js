@@ -177,6 +177,10 @@ export const memories2026 = {
     {
       text: `gorn wun t build up to ur birthday nee u dai celebrate 3-4 krung loeyyyyyyy!!!!!.`,
       photos: ["/photos2026/dec4.jpg", "/photos2026/dec5.jpg", "/photos2026/dec6.jpg", "/photos2026/dec7.jpg", "/photos2026/dec8.jpg"]
+    },
+    {
+      text: `Happy birthday BABEEEEEEE!! Ur 23 laew which means that according to today, u are getting a lot older than me hahahaa. Kor hai u mee kwarm suk and all wishes come true. I want you and try to make you happy everyday and this is still the beginning for us. I ruk u mak kuen and you gor naruk kuen took wun so i gor yark hai rao pen bab nee laew ruk gun mak kuen pai eek talord pai. good luck to the start of ur working life and hopefully i am successful as well so rao marry gun dai soonnn!! second pic is all 3 piece of ur birthday present, nr makkk but havaianias har kode yarkkkk 555555555555`,
+      photos: ["/photos2026/dec9.jpg", "/photos2026/dec10.jpg", "/photos2026/dec11.jpg"]
     }
   ],
 };
