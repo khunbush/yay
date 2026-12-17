@@ -173,6 +173,10 @@ export const memories2026 = {
     {
       text: `last month of the year and we finally made ittttttt. unnee tua har yark ship paeng ship tae at the end gor har mar dai laew gor kao dai (mai fail muen brighton torn nunnn). i happy makkk t u happy kanard neee 5555555555. i mar gub u pen puen u dai took t bab nee lae because i gor sanook muen gun lae t england u gor mar doo ball with i talord loeyyyy. rm and jhope is the goat!`,
       photos: ["/photos2026/dec1.jpg", "/photos2026/dec2.jpg", "/photos2026/dec3.jpg"]
+    },
+    {
+      text: `gorn wun t build up to ur birthday nee u dai celebrate 3-4 krung loeyyyyyyy!!!!!.`,
+      photos: ["/photos2026/dec4.jpg", "/photos2026/dec5.jpg", "/photos2026/dec6.jpg", "/photos2026/dec7.jpg", "/photos2026/dec8.jpg"]
     }
   ],
 };
