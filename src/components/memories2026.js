@@ -61,6 +61,10 @@ export const memories2026 = {
     {
       text: `back to thailand and omg this time feels so fast loey. rao pai yuu kae 2 month gor glub laew 555555 and glub mar gor gin hitori this time and not nice two meat u.`,
       photos: ["/photos2026/mar1.jpg"]
+    },
+    {
+      text: `my birthday dinner t codaaaaaa. so fckin good, both the meal and the chocolate cake u gave meeee :))`,
+      photos: ["/photos2026/mar2.jpg", "/photos2026/mar3.jpg"]
     }
   ],
   3: [], // April
