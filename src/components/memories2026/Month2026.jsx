@@ -187,10 +187,6 @@ export default function Month2026({ yearData, monthIndex }) {
           transform: `translateX(${dx}px)`,
           transition: animated ? `transform .32s ${EASE}` : 'none',
         }}>
-          <div style={{ fontFamily: SERIF, fontStyle: 'italic', fontSize: 24, color: MUTED_3, margin: '4px 4px 18px' }}>
-            Dear us,
-          </div>
-
           <div style={{ display: 'flex', flexDirection: 'column', gap: 56 }}>
             {monthData.memories.map((memory, memIndex) => (
               <div key={`${monthIndex}-${memIndex}`}>

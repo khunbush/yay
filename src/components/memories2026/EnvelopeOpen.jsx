@@ -93,8 +93,7 @@ export default function EnvelopeOpen({ year, monthIndex, memoryCount, onCancel }
             transform: phase >= 4 ? 'translateY(-132px)' : 'translateY(0)',
             transition: `transform .65s ${EASE}`,
           }}>
-            <div style={{ fontFamily: SERIF, fontStyle: 'italic', fontSize: 22 }}>Dear us,</div>
-            <div style={{ fontSize: 12, color: MUTED, marginTop: 6 }}>{memoryCountLabel(memoryCount)} from {name}</div>
+            <div style={{ fontSize: 12, color: MUTED }}>{memoryCountLabel(memoryCount)} from {name}</div>
             <div style={{ height: 1, background: '#ece4d8', marginTop: 16 }} />
             <div style={{ height: 1, background: '#ece4d8', marginTop: 16, width: '80%' }} />
           </div>
