@@ -87,6 +87,10 @@ export const memories2026 = {
     {
       text: `omg . nee rao mai mee tarng porm nae!!!`,
       photos: ["/photos2026/apr3.jpg"]
+    },
+    {
+      text: `:((((((((((( so sad to go back to learn but also so sad to go back this time pror mun actually ja pen last time laewwwww. hia makkkkk. jai neung gor yark job tae eek jai gor sad mak loeyy. ja mai dai gord ter and chaiy vela bab nee gub terrr eek suk puk yhai loeyy 😭`,
+      photos: ["/photos2026/apr4.jpg", "/photos2026/apr5.jpg"]
     }
   ],
   4: [ // May
