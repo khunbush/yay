@@ -79,6 +79,10 @@ export const memories2026 = {
     {
       text: `u mar pty dai eek laewwwwwwwwwwwwww but this time i mai dai taiy roop whai loeyy. rorb nee purpose kue mar gin dinner wun gerd p i at this hotel but before that, rao pai doo duang gunnnnn. i think it turned out pretty good 5555555, the mor doo said that we can actually marry now and rao gor chaiy cheewit muen taeng gun laewww.`,
       photos: []
+    },
+    {
+      text: `this month gor not that gooddd, arma u kao hosp yer makk, but thankfully, at the end kao gor d kuen yer mak22. most of the time, rao gor cycle around bumrungrad but rao gor dai gin kaow taew siam yur loey.`,
+      photos: ["/photos2026/apr1.jpg", "/photos2026/apr2.jpg"]
     }
   ],
   4: [ // May
