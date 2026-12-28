@@ -83,6 +83,10 @@ export const memories2026 = {
     {
       text: `this month gor not that gooddd, arma u kao hosp yer makk, but thankfully, at the end kao gor d kuen yer mak22. most of the time, rao gor cycle around bumrungrad but rao gor dai gin kaow taew siam yur loey.`,
       photos: ["/photos2026/apr1.jpg", "/photos2026/apr2.jpg"]
+    },
+    {
+      text: `omg . nee rao mai mee tarng porm nae!!!`,
+      photos: ["/photos2026/apr3.jpg"]
     }
   ],
   4: [ // May
